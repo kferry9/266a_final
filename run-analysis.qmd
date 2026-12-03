@@ -4,7 +4,7 @@
 title: "266A Final Project"
 subtitle: "Big question: Can we use dimethyl sulfate (DMS) structure probing techniques to accurately determine pair bases in *in vitro* transcribed human telomerasa RNA (hTR)?"
 author: "Kimmy Ferry"
-date: today
+date: 
 format:
   html:
     toc: true
@@ -18,13 +18,19 @@ execute:
 
 # The project at a glance
 
-**Question.**
+**Question**
 
-Big question: Can we use dimethyl sulfate (DMS) structure probing techniques to accurately determine pair bases in *in vitro* transcribed human telomerasa RNA (hTR)?
+Big question: Can we use dimethyl sulfate (DMS) structure probing techniques to reliably determine pair bases in *in vitro* transcribed human telomerasa RNA (hTR)?
 
-**Data.**
+To test this, I will:
 
-Collected from hTR modified through DMS probing. DMS modification induces base mismatch modification during reverse-transcription which is mapped by Illumina short read sequencing.
+1.  Determine reproducibility of probing method
+
+2.  Assess sequencing read processing impact on reproducibility
+
+**Data**
+
+Collected from hTR modified through dimethyl sulfate induced modifications. DMS modification induces base mismatch modification during reverse-transcription which is mapped by Illumina short read sequencing.
 
 | File in `data/raw/`         | Source (link)     | Format | License / terms |
 |-----------------------------|-------------------|--------|-----------------|
@@ -55,7 +61,7 @@ renv::restore()
 
 # Step 1: Import and clean
 
-Data cleaning steps:
+### Data cleaning steps
 
 ```{r}
 library("tidyverse")
@@ -65,10 +71,14 @@ seq_data <- read.csv("data/raw/266_seq_data.csv")
 
 str(seq_data)
 
-summary(seq_data$mutation[seq_data$sample %in% "hTR_DMS_1" & seq_data$probe %in% "DMS_plus"])
-summary(seq_data$mutation[seq_data$sample %in% "hTR_DMS_2" & seq_data$probe %in% "DMS_plus"])
-summary(seq_data$mutation[seq_data$sample %in% "hTR_DMS_1" & seq_data$probe %in% "DMS_minus"])
-summary(seq_data$mutation[seq_data$sample %in% "hTR_DMS_2" & seq_data$probe %in% "DMS_minus"])
+data_summary <- function(sample1, sample2) {
+   summary(seq_data$mutation[seq_data$sample %in% sample1 & seq_data$probe %in% sample2]) 
+}
+
+data_summary("hTR_DMS_1", "DMS_plus")
+data_summary("hTR_DMS_2", "DMS_plus")
+data_summary("hTR_DMS_1", "DMS_minus")
+data_summary("hTR_DMS_2", "DMS_minus")
 
 zeros_vals <- seq_data[which(seq_data$raw_read_depth <= 0 | seq_data$effective_depth <= 0), ]   #mutation rate is mutations/read depth so read depths cannot be zero
 
@@ -93,6 +103,8 @@ dim(seq_clean)
 
 # Step 2: Process data
 
+### Calculate mutation frequency per base
+
 ```{r}
 source("scripts/clean_seq_data.R")
 
@@ -105,18 +117,41 @@ seq_clean$effective_mut_rate <- seq_clean$mutations / seq_clean$effective_depth
 
 # Step 3: Visualize data
 
+### Per base reactivity bar plots
+
+```{r}
+source("scripts/clean_seq_data.R")
+source("scripts/mut_rate.R")
+library(ggplot2)
+
+#| label: fig-hist-raw
+raw_mut <- ggplot(seq_clean, aes(x = nucleotide, y = raw_mut_rate, fill = sample)) +
+  geom_col(position = "identity", alpha = 0.5) +
+  coord_cartesian(ylim = c(0, 0.1)) + scale_fill_discrete(labels = c("hTR_DMS_1" = "Replicate 1", "hTR_DMS_2" = "Replicate 2")) + labs(x = "Nucleotide position", y = "Raw mutation rate", title = "Raw Mutation Rates")
+
+raw_mut
+
+#| label: fig-hist-eff
+eff_mut <- ggplot(seq_clean, aes(x = nucleotide, y = effective_mut_rate, fill = sample)) + geom_col(position = "identity", alpha = 0.5) + coord_cartesian(ylim = c(0, 0.1)) + scale_fill_discrete(labels = c("hTR_DMS_1" = "Replicate 1", "hTR_DMS_2" = "Replicate 2")) + labs(x = "Nucleotide position", y = "Effective mutation rate", title = "Effective Mutation Rates")
+
+eff_mut
+```
+
+### Compare mutation frequency between replicates
+
 ```{r}
 source("scripts/clean_seq_data.R")
 source("scripts/mut_rate.R")
 library(ggplot2)
 
 #| label: hist-raw
-raw_mut <- ggplot(seq_clean, aes(x = raw_mut_rate, fill = sample)) + geom_histogram(bins = 120, position = "identity", alpha = 0.5) + coord_cartesian(xlim = c(0, 0.1)) + labs(x = "Raw mutation rate", y = "Nucleotide", title = "Raw Mutation Rates")
+raw_mut <- ggplot(seq_clean, aes(x = raw_mut_rate, fill = sample)) + geom_histogram(bins = 120, position = "identity", alpha = 0.4) + coord_cartesian(xlim = c(0, 0.1)) + scale_fill_discrete(labels = c("hTR_DMS_1" = "Replicate 1", "hTR_DMS_2" = "Replicate 2")) + labs(x = "Raw mutation rate", y = "Nucleotide", title = "Raw Mutation Rates")
 
 raw_mut
 
 #| label: hist-eff
-eff_mut <- ggplot(seq_clean, aes(x = effective_mut_rate, fill = sample)) + geom_histogram(bins = 200, position = "identity", alpha = 0.5) + coord_cartesian(xlim = c(0, 0.1)) + labs(x = "Effective mutation rate", y = "Nucleotide", title = "Effective Mutation Rates")
+eff_mut <- ggplot(seq_clean, aes(x = effective_mut_rate, fill = sample)) + geom_histogram(bins = 200, position = "identity", alpha = 0.4) + coord_cartesian(xlim = c(0, 0.1)) + scale_fill_discrete(labels = c("hTR_DMS_1" = "Replicate 1", "hTR_DMS_2" = "Replicate 2"))+ labs(x = "Effective mutation rate", y = "Nucleotide", title = "Effective Mutation Rates")
+
 eff_mut
 ```
 
@@ -128,7 +163,47 @@ This plot plot shows distribution of the mutation rate calculated from the raw r
 
 Similarly, I plotted the rates calculated with the effective read depth, which is found by more stringent read filtering, as a histogram to represent the distribution for each nucleotide position.
 
-Linear regression correlations:
+```{r}
+
+source("scripts/clean_seq_data.R")
+source("scripts/mut_rate.R")
+library(ggplot2)
+
+
+#| label: corr-raw
+raw_corr_plus_plot <- ggplot(seq_clean, aes(x = raw_DMS1_plus, y = raw_DMS2_plus)) + geom_point() + geom_smooth(method = "lm", se = FALSE) + labs(x = "Raw replicate 1 mutation rate", y = "Raw DMS 1 mutation rate", title = "Raw sample correlation")
+
+raw_corr_plus_plot
+
+raw_plus_corr <- lm(raw_DMS1_plus ~ raw_DMS2_plus, data = seq_clean)
+coef(raw_plus_corr)
+summary(raw_plus_corr)
+
+#| label: corr-eff
+eff_corr_plus_plot <- ggplot(seq_clean, aes(x = eff_DMS1_plus, y = eff_DMS2_plus)) + geom_point() + geom_smooth(method = "lm", se = FALSE) + labs(x = "Effective DMS 1 mutation rate", y = "Effective DMS 1 mutation rate", title = "Effective DMS correlation")
+
+eff_corr_plus_plot
+
+eff_plus_corr <- lm(eff_DMS1_plus ~ eff_DMS2_plus, data = seq_clean)
+coef(eff_plus_corr)
+summary(eff_plus_corr)
+nobs(eff_plus_corr)
+
+raw_diag_df <- data.frame(raw_fitted = fitted(raw_plus_corr), raw_resid  = residuals(raw_plus_corr))
+
+raw_residual <- ggplot(raw_diag_df, aes(x = raw_fitted, y = raw_resid)) + geom_point() + geom_hline(yintercept = 0) + labs(x = "Fitted raw mutation rate", y = "Residual", title = "Raw read residuals")
+
+raw_residual
+
+eff_diag_df <- data.frame(eff_fitted = fitted(eff_plus_corr), eff_resid  = residuals(eff_plus_corr))
+
+eff_residual <- ggplot(eff_diag_df, aes(x = eff_fitted, y = eff_resid)) + geom_point() + geom_hline(yintercept = 0) + labs(x = "Fitted effective mutation rate", y = "Residual", title = "Effective read residuals")
+
+eff_residual
+
+```
+
+### Linear regression correlations between read processing methods
 
 ```{r}
 
@@ -142,7 +217,7 @@ seq_clean$eff_DMS1_plus <- seq_clean$effective_mut_rate[seq_clean$sample %in% "h
 seq_clean$eff_DMS2_plus <- seq_clean$effective_mut_rate[seq_clean$sample %in% "hTR_DMS_2" & seq_clean$probe %in% "DMS_plus"]
 
 #| label: corr-raw
-raw_corr_plus_plot <- ggplot(seq_clean, aes(x = raw_DMS1_plus, y = raw_DMS2_plus)) + geom_point() + geom_smooth(method = "lm", se = FALSE) + labs(x = "Raw DMS 1 mutation rate", y = "Raw DMS 1 mutation rate", title = "Raw DMS correlation")
+raw_corr_plus_plot <- ggplot(seq_clean, aes(x = raw_DMS1_plus, y = raw_DMS2_plus)) + geom_point() + geom_smooth(method = "lm", se = FALSE) + labs(x = "Raw replicate 1 mutation rate", y = "Raw DMS 1 mutation rate", title = "Raw sample correlation")
 
 raw_corr_plus_plot
 

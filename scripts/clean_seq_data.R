@@ -5,10 +5,14 @@ seq_data <- read.csv("data/raw/266_seq_data.csv")
 
 str(seq_data)
 
-summary(seq_data$mutation[seq_data$sample %in% "hTR_DMS_1" & seq_data$probe %in% "DMS_plus"])
-summary(seq_data$mutation[seq_data$sample %in% "hTR_DMS_2" & seq_data$probe %in% "DMS_plus"])
-summary(seq_data$mutation[seq_data$sample %in% "hTR_DMS_1" & seq_data$probe %in% "DMS_minus"])
-summary(seq_data$mutation[seq_data$sample %in% "hTR_DMS_2" & seq_data$probe %in% "DMS_minus"])
+data_summary <- function(sample1, sample2) {
+   summary(seq_data$mutation[seq_data$sample %in% sample1 & seq_data$probe %in% sample2]) 
+}
+
+data_summary("hTR_DMS_1", "DMS_plus")
+data_summary("hTR_DMS_2", "DMS_plus")
+data_summary("hTR_DMS_1", "DMS_minus")
+data_summary("hTR_DMS_2", "DMS_minus")
 
 zeros_vals <- seq_data[which(seq_data$raw_read_depth <= 0 | seq_data$effective_depth <= 0), ]   #mutation rate is mutations/read depth so read depths cannot be zero
 
@@ -28,4 +32,3 @@ message("seq_data is cleaned")
 write.csv(seq_data, "data/processed/seq_clean.csv", row.names = FALSE)
 seq_clean <- read.csv("data/processed/seq_clean.csv")
 dim(seq_clean)
-
