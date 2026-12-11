@@ -2500,12 +2500,14 @@ vertical-align: -.125em;
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-react-eff</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 30</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>eff_mut <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> nucleotide, <span class="at">y =</span> effective_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span> <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">300</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">300</span>, <span class="at">by =</span> <span class="dv">25</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Nucleotide position&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered Mutation Rates&quot;</span>)</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>eff_mut</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/react-raw.png&quot;</span>, raw_mut, <span class="at">width =</span> <span class="dv">14</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-react-eff</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 30</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>eff_mut <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> nucleotide, <span class="at">y =</span> effective_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span> <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">300</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">300</span>, <span class="at">by =</span> <span class="dv">25</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Nucleotide position&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered Mutation Rates&quot;</span>)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>eff_mut</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -2513,12 +2515,13 @@ vertical-align: -.125em;
 </figure>
 </div>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/react_eff.png&quot;</span>, eff_mut, <span class="at">width =</span> <span class="dv">14</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="per-base-reactivity-bar-normalized" class="level3" data-number="5.0.2">
 <h3 data-number="5.0.2" class="anchored" data-anchor-id="per-base-reactivity-bar-normalized"><span class="header-section-number">5.0.2</span> Per base reactivity bar normalized</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&#39;data.frame&#39;:   1260 obs. of  7 variables:
  $ sample         : chr  &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; ...
@@ -2537,7 +2540,7 @@ vertical-align: -.125em;
  $ raw_read_depth : num  NA NA 4 5 6 8 13 15 29 71 ...
  $ effective_depth: int  NA NA NA NA NA NA NA 1 3 22 ...</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&#39;data.frame&#39;:   1260 obs. of  7 variables:
  $ sample         : chr  &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; ...
@@ -2556,39 +2559,39 @@ vertical-align: -.125em;
  $ raw_read_depth : num  NA NA 4 5 6 8 13 15 29 71 ...
  $ effective_depth: int  NA NA NA NA NA NA NA 1 3 22 ...</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>DMS_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>DMS_minus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_minus&quot;</span>]</span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>DMS_norm <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>DMS_plus <span class="sc">-</span> seq_clean<span class="sc">$</span>DMS_minus</span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>norm_df <span class="ot">&lt;-</span> seq_clean <span class="sc">|&gt;</span></span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sample, nucleotide, probe, raw_mut_rate) <span class="sc">|&gt;</span></span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> probe, <span class="at">values_from =</span> raw_mut_rate) <span class="sc">|&gt;</span></span>
-<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">DMS_norm =</span> <span class="fu">pmax</span>(DMS_plus <span class="sc">-</span> DMS_minus, <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: react_norm</span></span>
-<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 14</span></span>
-<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
-<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>norm_mut <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(norm_df, <span class="fu">aes</span>(<span class="at">x =</span> nucleotide, <span class="at">y =</span> DMS_norm, <span class="at">fill =</span> DMS_norm)) <span class="sc">+</span></span>
-<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;identity&quot;</span>) <span class="sc">+</span></span>
-<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">300</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.06</span>)) <span class="sc">+</span></span>
-<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">300</span>, <span class="at">by =</span> <span class="dv">25</span>)) <span class="sc">+</span></span>
-<span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradientn</span>(<span class="at">colours =</span> <span class="fu">c</span>(<span class="st">&quot;blue&quot;</span>, <span class="st">&quot;yellow&quot;</span>, <span class="st">&quot;red&quot;</span>),</span>
-<span id="cb31-22"><a href="#cb31-22" aria-hidden="true" tabindex="-1"></a>                       <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.06</span>), <span class="at">oob =</span> scales<span class="sc">::</span>squish) <span class="sc">+</span></span>
-<span id="cb31-23"><a href="#cb31-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Nucleotide position&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Mutation rate&quot;</span>,</span>
-<span id="cb31-24"><a href="#cb31-24" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">&quot;Normalized Mutation Rates&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;Mutation rate&quot;</span>)</span>
-<span id="cb31-25"><a href="#cb31-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-26"><a href="#cb31-26" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/norm_mut.png&quot;</span>, norm_mut, <span class="at">width =</span> <span class="dv">14</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>DMS_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>DMS_minus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_minus&quot;</span>]</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>DMS_norm <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>DMS_plus <span class="sc">-</span> seq_clean<span class="sc">$</span>DMS_minus</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>norm_df <span class="ot">&lt;-</span> seq_clean <span class="sc">|&gt;</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sample, nucleotide, probe, raw_mut_rate) <span class="sc">|&gt;</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> probe, <span class="at">values_from =</span> raw_mut_rate) <span class="sc">|&gt;</span></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">DMS_norm =</span> <span class="fu">pmax</span>(DMS_plus <span class="sc">-</span> DMS_minus, <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: react_norm</span></span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 14</span></span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>norm_mut <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(norm_df, <span class="fu">aes</span>(<span class="at">x =</span> nucleotide, <span class="at">y =</span> DMS_norm, <span class="at">fill =</span> DMS_norm)) <span class="sc">+</span></span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;identity&quot;</span>) <span class="sc">+</span></span>
+<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">300</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.06</span>)) <span class="sc">+</span></span>
+<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">300</span>, <span class="at">by =</span> <span class="dv">25</span>)) <span class="sc">+</span></span>
+<span id="cb32-21"><a href="#cb32-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradientn</span>(<span class="at">colours =</span> <span class="fu">c</span>(<span class="st">&quot;blue&quot;</span>, <span class="st">&quot;yellow&quot;</span>, <span class="st">&quot;red&quot;</span>),</span>
+<span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a>                       <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.06</span>), <span class="at">oob =</span> scales<span class="sc">::</span>squish) <span class="sc">+</span></span>
+<span id="cb32-23"><a href="#cb32-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Nucleotide position&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Mutation rate&quot;</span>,</span>
+<span id="cb32-24"><a href="#cb32-24" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">&quot;Normalized Mutation Rates&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;Mutation rate&quot;</span>)</span>
+<span id="cb32-25"><a href="#cb32-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-26"><a href="#cb32-26" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/norm_mut.png&quot;</span>, norm_mut, <span class="at">width =</span> <span class="dv">14</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>With this plot, I can see the per nucleotide reactivity of my RNA transcript.</p>
 </section>
 <section id="compare-mutation-frequency-between-replicates" class="level3" data-number="5.0.3">
 <h3 data-number="5.0.3" class="anchored" data-anchor-id="compare-mutation-frequency-between-replicates"><span class="header-section-number">5.0.3</span> Compare mutation frequency between replicates</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&#39;data.frame&#39;:   1260 obs. of  7 variables:
  $ sample         : chr  &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; ...
@@ -2607,7 +2610,7 @@ vertical-align: -.125em;
  $ raw_read_depth : num  NA NA 4 5 6 8 13 15 29 71 ...
  $ effective_depth: int  NA NA NA NA NA NA NA 1 3 22 ...</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&#39;data.frame&#39;:   1260 obs. of  7 variables:
  $ sample         : chr  &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; ...
@@ -2626,12 +2629,12 @@ vertical-align: -.125em;
  $ raw_read_depth : num  NA NA 4 5 6 8 13 15 29 71 ...
  $ effective_depth: int  NA NA NA NA NA NA NA 1 3 22 ...</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: hist-raw</span></span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>raw_mut_freq <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> raw_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">120</span>, <span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Raw mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Nucleotide&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw Mutation Frequency per Nucleotide&quot;</span>)</span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>raw_mut_freq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: hist-raw</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>raw_mut_freq <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> raw_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">120</span>, <span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Raw mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Nucleotide&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw Mutation Frequency per Nucleotide&quot;</span>)</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>raw_mut_freq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -2639,10 +2642,12 @@ vertical-align: -.125em;
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: hist-eff</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>eff_mut_freq <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> effective_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">200</span>, <span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>))<span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Nucleotide&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered Mutation Frequency per Nucleotide&quot;</span>)</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>eff_mut_freq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/hist-raw.png&quot;</span>, raw_mut_freq, <span class="at">width =</span> <span class="dv">14</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: hist-eff</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>eff_mut_freq <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> effective_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">200</span>, <span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>))<span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Nucleotide&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered Mutation Frequency per Nucleotide&quot;</span>)</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>eff_mut_freq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -2650,6 +2655,7 @@ vertical-align: -.125em;
 </figure>
 </div>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/hist-eff.png&quot;</span>, eff_mut_freq, <span class="at">width =</span> <span class="dv">14</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>I need to check the reliability of the these results. This plot I used to compare the mutation rate values between my replicates.</p>
 <p>Similarly, I plotted the rates calculated with the effective read depth, which is found by more stringent read filtering to see how this impacted reproducibility of replicate data.</p>
@@ -2660,7 +2666,7 @@ vertical-align: -.125em;
 <section id="linear-regression-correlations-between-read-processing-methods" class="level3" data-number="6.0.1">
 <h3 data-number="6.0.1" class="anchored" data-anchor-id="linear-regression-correlations-between-read-processing-methods"><span class="header-section-number">6.0.1</span> Linear regression correlations between read processing methods</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&#39;data.frame&#39;:   1260 obs. of  7 variables:
  $ sample         : chr  &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; ...
@@ -2679,7 +2685,7 @@ vertical-align: -.125em;
  $ raw_read_depth : num  NA NA 4 5 6 8 13 15 29 71 ...
  $ effective_depth: int  NA NA NA NA NA NA NA 1 3 22 ...</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&#39;data.frame&#39;:   1260 obs. of  7 variables:
  $ sample         : chr  &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; &quot;hTR_DMS_1&quot; ...
@@ -2698,17 +2704,17 @@ vertical-align: -.125em;
  $ raw_read_depth : num  NA NA 4 5 6 8 13 15 29 71 ...
  $ effective_depth: int  NA NA NA NA NA NA NA 1 3 22 ...</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>raw_DMS1_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_1&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>raw_DMS2_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>eff_DMS1_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>effective_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_1&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>eff_DMS2_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>effective_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
-<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: corr-raw</span></span>
-<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>raw_corr_plus_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> raw_DMS1_plus, <span class="at">y =</span> raw_DMS2_plus)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Replicate 1 mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Replicate 2 mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw sample correlation&quot;</span>)</span>
-<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>raw_corr_plus_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>raw_DMS1_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_1&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>raw_DMS2_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>eff_DMS1_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>effective_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_1&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>eff_DMS2_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>effective_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: corr-raw</span></span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>raw_corr_plus_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> raw_DMS1_plus, <span class="at">y =</span> raw_DMS2_plus)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Replicate 1 mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Replicate 2 mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw sample correlation&quot;</span>)</span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>raw_corr_plus_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -2716,9 +2722,11 @@ vertical-align: -.125em;
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>raw_plus_corr <span class="ot">&lt;-</span> <span class="fu">lm</span>(raw_DMS1_plus <span class="sc">~</span> raw_DMS2_plus, <span class="at">data =</span> seq_clean)</span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>raw_co <span class="ot">&lt;-</span> <span class="fu">coef</span>(raw_plus_corr)</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(raw_plus_corr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/corr-raw.png&quot;</span>, raw_corr_plus_plot, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>raw_plus_corr <span class="ot">&lt;-</span> <span class="fu">lm</span>(raw_DMS1_plus <span class="sc">~</span> raw_DMS2_plus, <span class="at">data =</span> seq_clean)</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>raw_co <span class="ot">&lt;-</span> <span class="fu">coef</span>(raw_plus_corr)</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(raw_plus_corr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -2740,10 +2748,10 @@ Residual standard error: 0.01055 on 1250 degrees of freedom
 Multiple R-squared:  0.3412,    Adjusted R-squared:  0.3407 
 F-statistic: 647.5 on 1 and 1250 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: corr-eff</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>eff_corr_plus_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> eff_DMS1_plus, <span class="at">y =</span> eff_DMS2_plus)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Replicate 1 mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Replicate 2 mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered replicate correlation&quot;</span>)</span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>eff_corr_plus_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: corr-eff</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>eff_corr_plus_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> eff_DMS1_plus, <span class="at">y =</span> eff_DMS2_plus)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Replicate 1 mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Replicate 2 mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered replicate correlation&quot;</span>)</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>eff_corr_plus_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -2751,9 +2759,11 @@ F-statistic: 647.5 on 1 and 1250 DF,  p-value: &lt; 2.2e-16</code></pre>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>eff_plus_corr <span class="ot">&lt;-</span> <span class="fu">lm</span>(eff_DMS1_plus <span class="sc">~</span> eff_DMS2_plus, <span class="at">data =</span> seq_clean)</span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>eff_co <span class="ot">&lt;-</span> <span class="fu">coef</span>(eff_plus_corr)</span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(eff_plus_corr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/corr-eff.png&quot;</span>, eff_corr_plus_plot, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>eff_plus_corr <span class="ot">&lt;-</span> <span class="fu">lm</span>(eff_DMS1_plus <span class="sc">~</span> eff_DMS2_plus, <span class="at">data =</span> seq_clean)</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>eff_co <span class="ot">&lt;-</span> <span class="fu">coef</span>(eff_plus_corr)</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(eff_plus_corr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -2775,15 +2785,15 @@ Residual standard error: 0.012 on 1226 degrees of freedom
 Multiple R-squared:  0.9274,    Adjusted R-squared:  0.9273 
 F-statistic: 1.566e+04 on 1 and 1226 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nobs</span>(eff_plus_corr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nobs</span>(eff_plus_corr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1228</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>raw_diag_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">raw_fitted =</span> <span class="fu">fitted</span>(raw_plus_corr), <span class="at">raw_resid  =</span> <span class="fu">residuals</span>(raw_plus_corr))</span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>raw_residual <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(raw_diag_df, <span class="fu">aes</span>(<span class="at">x =</span> raw_fitted, <span class="at">y =</span> raw_resid)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Fitted raw mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Residual&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw read residuals&quot;</span>)</span>
-<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>raw_residual</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>raw_diag_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">raw_fitted =</span> <span class="fu">fitted</span>(raw_plus_corr), <span class="at">raw_resid  =</span> <span class="fu">residuals</span>(raw_plus_corr))</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>raw_residual <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(raw_diag_df, <span class="fu">aes</span>(<span class="at">x =</span> raw_fitted, <span class="at">y =</span> raw_resid)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Fitted raw mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Residual&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw read residuals&quot;</span>)</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>raw_residual</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -2791,11 +2801,13 @@ F-statistic: 1.566e+04 on 1 and 1226 DF,  p-value: &lt; 2.2e-16</code></pre>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>eff_diag_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">eff_fitted =</span> <span class="fu">fitted</span>(eff_plus_corr), <span class="at">eff_resid  =</span> <span class="fu">residuals</span>(eff_plus_corr))</span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>eff_residual <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(eff_diag_df, <span class="fu">aes</span>(<span class="at">x =</span> eff_fitted, <span class="at">y =</span> eff_resid)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Fitted mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Residual&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered read residuals&quot;</span>)</span>
-<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>eff_residual</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/resid-raw.png&quot;</span>, raw_residual, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>eff_diag_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">eff_fitted =</span> <span class="fu">fitted</span>(eff_plus_corr), <span class="at">eff_resid  =</span> <span class="fu">residuals</span>(eff_plus_corr))</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>eff_residual <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(eff_diag_df, <span class="fu">aes</span>(<span class="at">x =</span> eff_fitted, <span class="at">y =</span> eff_resid)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Fitted mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Residual&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered read residuals&quot;</span>)</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>eff_residual</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -2803,6 +2815,7 @@ F-statistic: 1.566e+04 on 1 and 1226 DF,  p-value: &lt; 2.2e-16</code></pre>
 </figure>
 </div>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/resid-eff.png&quot;</span>, eff_residual, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The correlation between replicates shown by the coefficient values was low for the raw DMS samples but higher for the effective DMS samples. Meaning the more stringent read filtering helped reduce the noise.</p>
 <p>I check this with residual plots which both showed points collecting mostly around zero, but with zooming into the data points, I can see that the data becomes less reliable at higher values. Likely due to the high value outliers in the data that are skewing and limiting the analysis.</p>
@@ -2810,7 +2823,7 @@ F-statistic: 1.566e+04 on 1 and 1226 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 <section id="how-to-render-and-how-to-check-it-is-reproducible" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> How to render, and how to check it is reproducible</h1>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render run-analysis.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render run-analysis.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Delete <code>data/processed/</code> and <code>output/</code> contents, restart R, and render again: everything comes back.</p>
 </section>
 <section id="ai-use" class="level1" data-number="8">
@@ -2820,7 +2833,7 @@ F-statistic: 1.566e+04 on 1 and 1226 DF,  p-value: &lt; 2.2e-16</code></pre>
 <p>-What I used them for: helped to debug my plot code lines.</p>
 <p>-Help with formatting of readme files.</p>
 <p>What I changed or rejected, and how I checked it:</p>
-<p>It helped me identify that the NA values in my cleaned data set caused rows to be dropped. It also was used to help with adjusting the axis of my plots. I confirmed with nrow and fixed the issue. I also used it to help with a template for writing the readme files for the project. I reviewed the output and made adjustments as I saw fit. Overall, I used AI sparingly to troubleshoot. Ultimately, it did save me time because I generated the code based on what we learned in class, and because I understood the code it was easy to quickly troubleshoot issues with the use of the AI. I learned that it is very important to understand the logic of your code when working with AI because it over manipulate the code and change the outputs.</p>
+<p>It helped me identify that the NA values in my cleaned data set caused rows to be dropped. It also was used to help with adjusting the axis of my plots. I confirmed with nrow and fixed the issue. I also used it to help with a template for writing the readme files for the project. I reviewed the output and made adjustments as I saw fit. Overall, I used AI sparingly to troubleshoot. Ultimately, it did save me time because I generated the code based on what we learned in class, and because I understood the code it was easy to quickly troubleshoot issues with the use of the AI. I learned that it is very important to understand the logic of your code when working with AI because it over manipulate the code and change he</p>
 <!-- -->
 
 </section>
@@ -3354,282 +3367,298 @@ F-statistic: 1.566e+04 on 1 and 1226 DF,  p-value: &lt; 2.2e-16</code></pre>
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Copy this file to the top folder of YOUR project as run-analysis.qmd,</span></span>
-<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="co"># then replace everything in &lt;angle brackets&gt;. Delete these comment lines.</span></span>
-<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> &quot;266A Final Project&quot;</span></span>
-<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> &quot;Big question: Can we use dimethyl sulfate (DMS) structure probing techniques to accurately determine pair bases in *in vitro* transcribed human telomerasa RNA (hTR)?&quot;</span></span>
-<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> &quot;Kimmy Ferry&quot;</span></span>
-<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> today</span></span>
-<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
-<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a><span class="co">    toc: true</span></span>
-<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a><span class="co">    number-sections: true</span></span>
-<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a><span class="co">    embed-resources: true</span></span>
-<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
-<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
-<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: true</span></span>
-<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
-<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-19"><a href="#cb53-19" aria-hidden="true" tabindex="-1"></a><span class="fu"># The project at a glance</span></span>
-<span id="cb53-20"><a href="#cb53-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-21"><a href="#cb53-21" aria-hidden="true" tabindex="-1"></a>**Question**</span>
-<span id="cb53-22"><a href="#cb53-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-23"><a href="#cb53-23" aria-hidden="true" tabindex="-1"></a>Overall question: What is the significance of secondary structure in the assembly of functional human telomerase RNA (hTR)?</span>
-<span id="cb53-24"><a href="#cb53-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-25"><a href="#cb53-25" aria-hidden="true" tabindex="-1"></a>Big question: Can we use dimethyl sulfate (DMS) structure probing techniques to reliably determine pair bases in *in vitro* transcribed hTR?</span>
-<span id="cb53-26"><a href="#cb53-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-27"><a href="#cb53-27" aria-hidden="true" tabindex="-1"></a>The aim of this project is to determine if hTR is compatible with the DMS structural RNA probing method. I will produce reactivity plots for hTR, and determine the reliability of the experimental and data analysis methods.</span>
-<span id="cb53-28"><a href="#cb53-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-29"><a href="#cb53-29" aria-hidden="true" tabindex="-1"></a>**Data**</span>
-<span id="cb53-30"><a href="#cb53-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-31"><a href="#cb53-31" aria-hidden="true" tabindex="-1"></a>Collected from hTR modified through dimethyl sulfate induced modifications. DMS modification induces base mismatch modification during reverse-transcription which is mapped by Illumina short read sequencing.</span>
-<span id="cb53-32"><a href="#cb53-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-33"><a href="#cb53-33" aria-hidden="true" tabindex="-1"></a>The mutational mapping includes the processing of reads and counting of mutations per nucleotide. This produces the raw mutation and effective mutation counts. Effective mutation counts are produced by applying a filter to reduce background mutational noise.</span>
-<span id="cb53-34"><a href="#cb53-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-35"><a href="#cb53-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> File in <span class="in">`data/raw/`</span>         <span class="pp">|</span> Source (link)     <span class="pp">|</span> Format <span class="pp">|</span> License / terms <span class="pp">|</span></span>
-<span id="cb53-36"><a href="#cb53-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|-----------------------------|-------------------|--------|-----------------|</span></span>
-<span id="cb53-37"><a href="#cb53-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`data/raw/266_seq_data.csv`</span> <span class="pp">|</span> Experimental data <span class="pp">|</span> CSV    <span class="pp">|</span> <span class="dt">&lt;</span><span class="kw">license</span><span class="dt">&gt;</span>       <span class="pp">|</span></span>
-<span id="cb53-38"><a href="#cb53-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-39"><a href="#cb53-39" aria-hidden="true" tabindex="-1"></a>**Folders**</span>
-<span id="cb53-40"><a href="#cb53-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-41"><a href="#cb53-41" aria-hidden="true" tabindex="-1"></a><span class="in">```         </span></span>
-<span id="cb53-42"><a href="#cb53-42" aria-hidden="true" tabindex="-1"></a><span class="in">266A_FINAL</span></span>
-<span id="cb53-43"><a href="#cb53-43" aria-hidden="true" tabindex="-1"></a><span class="in">├── run-analysis.qmd   &lt;- render this to run everything</span></span>
-<span id="cb53-44"><a href="#cb53-44" aria-hidden="true" tabindex="-1"></a><span class="in">├── README.md          &lt;- points here</span></span>
-<span id="cb53-45"><a href="#cb53-45" aria-hidden="true" tabindex="-1"></a><span class="in">├── data/raw          &lt;- never edited</span></span>
-<span id="cb53-46"><a href="#cb53-46" aria-hidden="true" tabindex="-1"></a><span class="in">├── data/processed   &lt;- written by the pipeline</span></span>
-<span id="cb53-47"><a href="#cb53-47" aria-hidden="true" tabindex="-1"></a><span class="in">├── scripts/               &lt;- one script per step</span></span>
-<span id="cb53-48"><a href="#cb53-48" aria-hidden="true" tabindex="-1"></a><span class="in">└── output/            &lt;- figures and tables</span></span>
-<span id="cb53-49"><a href="#cb53-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb53-50"><a href="#cb53-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-51"><a href="#cb53-51" aria-hidden="true" tabindex="-1"></a><span class="fu"># Before you render (one time only)</span></span>
-<span id="cb53-52"><a href="#cb53-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-53"><a href="#cb53-53" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>Open this folder in Positron (*File → Open Folder*).</span>
-<span id="cb53-54"><a href="#cb53-54" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>Install the exact package versions:</span>
-<span id="cb53-55"><a href="#cb53-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-58"><a href="#cb53-58" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb53-59"><a href="#cb53-59" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: restore</span></span>
-<span id="cb53-60"><a href="#cb53-60" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb53-61"><a href="#cb53-61" aria-hidden="true" tabindex="-1"></a>renv<span class="sc">::</span><span class="fu">restore</span>()</span>
-<span id="cb53-62"><a href="#cb53-62" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb53-63"><a href="#cb53-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-64"><a href="#cb53-64" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 1: Import and clean</span></span>
-<span id="cb53-65"><a href="#cb53-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-66"><a href="#cb53-66" aria-hidden="true" tabindex="-1"></a><span class="fu">### Data cleaning steps</span></span>
-<span id="cb53-67"><a href="#cb53-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-68"><a href="#cb53-68" aria-hidden="true" tabindex="-1"></a>This step checks and removes any zeros values for downstream data processing.</span>
-<span id="cb53-69"><a href="#cb53-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-72"><a href="#cb53-72" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb53-73"><a href="#cb53-73" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;tidyverse&quot;</span>)</span>
-<span id="cb53-74"><a href="#cb53-74" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;readr&quot;</span>)</span>
-<span id="cb53-75"><a href="#cb53-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-76"><a href="#cb53-76" aria-hidden="true" tabindex="-1"></a>seq_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/raw/266_seq_data.csv&quot;</span>)</span>
-<span id="cb53-77"><a href="#cb53-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-78"><a href="#cb53-78" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(seq_data)</span>
-<span id="cb53-79"><a href="#cb53-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-80"><a href="#cb53-80" aria-hidden="true" tabindex="-1"></a>data_summary <span class="ot">&lt;-</span> <span class="cf">function</span>(sample1, sample2) {</span>
-<span id="cb53-81"><a href="#cb53-81" aria-hidden="true" tabindex="-1"></a>   <span class="fu">summary</span>(seq_data<span class="sc">$</span>mutation[seq_data<span class="sc">$</span>sample <span class="sc">%in%</span> sample1 <span class="sc">&amp;</span> seq_data<span class="sc">$</span>probe <span class="sc">%in%</span> sample2]) </span>
-<span id="cb53-82"><a href="#cb53-82" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb53-83"><a href="#cb53-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-84"><a href="#cb53-84" aria-hidden="true" tabindex="-1"></a><span class="fu">data_summary</span>(<span class="st">&quot;hTR_DMS_1&quot;</span>, <span class="st">&quot;DMS_plus&quot;</span>)</span>
-<span id="cb53-85"><a href="#cb53-85" aria-hidden="true" tabindex="-1"></a><span class="fu">data_summary</span>(<span class="st">&quot;hTR_DMS_2&quot;</span>, <span class="st">&quot;DMS_plus&quot;</span>)</span>
-<span id="cb53-86"><a href="#cb53-86" aria-hidden="true" tabindex="-1"></a><span class="fu">data_summary</span>(<span class="st">&quot;hTR_DMS_1&quot;</span>, <span class="st">&quot;DMS_minus&quot;</span>)</span>
-<span id="cb53-87"><a href="#cb53-87" aria-hidden="true" tabindex="-1"></a><span class="fu">data_summary</span>(<span class="st">&quot;hTR_DMS_2&quot;</span>, <span class="st">&quot;DMS_minus&quot;</span>)</span>
-<span id="cb53-88"><a href="#cb53-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-89"><a href="#cb53-89" aria-hidden="true" tabindex="-1"></a>zeros_vals <span class="ot">&lt;-</span> seq_data[<span class="fu">which</span>(seq_data<span class="sc">$</span>raw_read_depth <span class="sc">&lt;=</span> <span class="dv">0</span> <span class="sc">|</span> seq_data<span class="sc">$</span>effective_depth <span class="sc">&lt;=</span> <span class="dv">0</span>), ]   <span class="co">#mutation rate is mutations/read depth so read depths cannot be zero</span></span>
-<span id="cb53-90"><a href="#cb53-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-91"><a href="#cb53-91" aria-hidden="true" tabindex="-1"></a>seq_data<span class="sc">$</span>raw_read_depth[seq_data<span class="sc">$</span>raw_read_depth <span class="sc">&lt;=</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span>    <span class="co">#remove zero values</span></span>
-<span id="cb53-92"><a href="#cb53-92" aria-hidden="true" tabindex="-1"></a>seq_data<span class="sc">$</span>effective_depth[seq_data<span class="sc">$</span>effective_depth <span class="sc">&lt;=</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span>   <span class="co">#remove zero values</span></span>
-<span id="cb53-93"><a href="#cb53-93" aria-hidden="true" tabindex="-1"></a>seq_data<span class="sc">$</span>raw_read_depth <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(seq_data<span class="sc">$</span>raw_read_depth)</span>
-<span id="cb53-94"><a href="#cb53-94" aria-hidden="true" tabindex="-1"></a>NA_val <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(seq_data<span class="sc">$</span>raw_read_depth), <span class="fu">is.na</span>(seq_data<span class="sc">$</span>effective_depth))  <span class="co">#check how many NAs are found</span></span>
-<span id="cb53-95"><a href="#cb53-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-96"><a href="#cb53-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-97"><a href="#cb53-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-98"><a href="#cb53-98" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">any</span>(seq_data<span class="sc">$</span>raw_read_depth <span class="sc">&lt;=</span> <span class="dv">0</span> <span class="sc">|</span> seq_data<span class="sc">$</span>effective_depth <span class="sc">&lt;=</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="fu">stop</span>(<span class="st">&quot;zero values must be removed&quot;</span>)</span>
-<span id="cb53-99"><a href="#cb53-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-100"><a href="#cb53-100" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(seq_data)</span>
-<span id="cb53-101"><a href="#cb53-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-102"><a href="#cb53-102" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">&quot;seq_data is cleaned&quot;</span>)</span>
-<span id="cb53-103"><a href="#cb53-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-104"><a href="#cb53-104" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(seq_data, <span class="st">&quot;data/processed/seq_clean.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb53-105"><a href="#cb53-105" aria-hidden="true" tabindex="-1"></a>seq_clean <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/processed/seq_clean.csv&quot;</span>)</span>
-<span id="cb53-106"><a href="#cb53-106" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(seq_clean)</span>
-<span id="cb53-107"><a href="#cb53-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-108"><a href="#cb53-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb53-109"><a href="#cb53-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-110"><a href="#cb53-110" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 2: Process data</span></span>
-<span id="cb53-111"><a href="#cb53-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-112"><a href="#cb53-112" aria-hidden="true" tabindex="-1"></a><span class="fu">### Calculate mutation frequency per base</span></span>
-<span id="cb53-113"><a href="#cb53-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-116"><a href="#cb53-116" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb53-117"><a href="#cb53-117" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span>
-<span id="cb53-118"><a href="#cb53-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-119"><a href="#cb53-119" aria-hidden="true" tabindex="-1"></a><span class="co">#create two new columns with mutation rates</span></span>
-<span id="cb53-120"><a href="#cb53-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-121"><a href="#cb53-121" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>raw_mut_rate <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>mutations <span class="sc">/</span> seq_clean<span class="sc">$</span>raw_read_depth</span>
-<span id="cb53-122"><a href="#cb53-122" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>effective_mut_rate <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>mutations <span class="sc">/</span> seq_clean<span class="sc">$</span>effective_depth</span>
-<span id="cb53-123"><a href="#cb53-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-124"><a href="#cb53-124" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(seq_data, <span class="st">&quot;data/processed/seq_clean.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb53-125"><a href="#cb53-125" aria-hidden="true" tabindex="-1"></a>seq_clean <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/processed/seq_clean.csv&quot;</span>)</span>
-<span id="cb53-126"><a href="#cb53-126" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(seq_clean)</span>
-<span id="cb53-127"><a href="#cb53-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-128"><a href="#cb53-128" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb53-129"><a href="#cb53-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-130"><a href="#cb53-130" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 3: Visualize data</span></span>
-<span id="cb53-131"><a href="#cb53-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-132"><a href="#cb53-132" aria-hidden="true" tabindex="-1"></a><span class="fu">### Per base reactivity bar plots</span></span>
-<span id="cb53-133"><a href="#cb53-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-136"><a href="#cb53-136" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb53-137"><a href="#cb53-137" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span>
-<span id="cb53-138"><a href="#cb53-138" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span>
-<span id="cb53-139"><a href="#cb53-139" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb53-140"><a href="#cb53-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-141"><a href="#cb53-141" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-react-raw</span></span>
-<span id="cb53-142"><a href="#cb53-142" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 30</span></span>
-<span id="cb53-143"><a href="#cb53-143" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
-<span id="cb53-144"><a href="#cb53-144" aria-hidden="true" tabindex="-1"></a>raw_mut <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> nucleotide, <span class="at">y =</span> raw_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span></span>
-<span id="cb53-145"><a href="#cb53-145" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">300</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">300</span>, <span class="at">by =</span> <span class="dv">25</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Nucleotide position&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Raw mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw Mutation Rates&quot;</span>)</span>
-<span id="cb53-146"><a href="#cb53-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-147"><a href="#cb53-147" aria-hidden="true" tabindex="-1"></a>raw_mut</span>
-<span id="cb53-148"><a href="#cb53-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-149"><a href="#cb53-149" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-react-eff</span></span>
-<span id="cb53-150"><a href="#cb53-150" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 30</span></span>
-<span id="cb53-151"><a href="#cb53-151" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
-<span id="cb53-152"><a href="#cb53-152" aria-hidden="true" tabindex="-1"></a>eff_mut <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> nucleotide, <span class="at">y =</span> effective_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span> <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">300</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">300</span>, <span class="at">by =</span> <span class="dv">25</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Nucleotide position&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered Mutation Rates&quot;</span>)</span>
-<span id="cb53-153"><a href="#cb53-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-154"><a href="#cb53-154" aria-hidden="true" tabindex="-1"></a>eff_mut</span>
-<span id="cb53-155"><a href="#cb53-155" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb53-156"><a href="#cb53-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-157"><a href="#cb53-157" aria-hidden="true" tabindex="-1"></a><span class="fu">### Per base reactivity bar normalized</span></span>
-<span id="cb53-158"><a href="#cb53-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-161"><a href="#cb53-161" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb53-162"><a href="#cb53-162" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span>
-<span id="cb53-163"><a href="#cb53-163" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span>
-<span id="cb53-164"><a href="#cb53-164" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb53-165"><a href="#cb53-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-166"><a href="#cb53-166" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>DMS_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
-<span id="cb53-167"><a href="#cb53-167" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>DMS_minus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_minus&quot;</span>]</span>
-<span id="cb53-168"><a href="#cb53-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-169"><a href="#cb53-169" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>DMS_norm <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>DMS_plus <span class="sc">-</span> seq_clean<span class="sc">$</span>DMS_minus</span>
-<span id="cb53-170"><a href="#cb53-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-171"><a href="#cb53-171" aria-hidden="true" tabindex="-1"></a>norm_df <span class="ot">&lt;-</span> seq_clean <span class="sc">|&gt;</span></span>
-<span id="cb53-172"><a href="#cb53-172" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sample, nucleotide, probe, raw_mut_rate) <span class="sc">|&gt;</span></span>
-<span id="cb53-173"><a href="#cb53-173" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> probe, <span class="at">values_from =</span> raw_mut_rate) <span class="sc">|&gt;</span></span>
-<span id="cb53-174"><a href="#cb53-174" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">DMS_norm =</span> <span class="fu">pmax</span>(DMS_plus <span class="sc">-</span> DMS_minus, <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb53-175"><a href="#cb53-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-176"><a href="#cb53-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-177"><a href="#cb53-177" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: react_norm</span></span>
-<span id="cb53-178"><a href="#cb53-178" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 14</span></span>
-<span id="cb53-179"><a href="#cb53-179" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
-<span id="cb53-180"><a href="#cb53-180" aria-hidden="true" tabindex="-1"></a>norm_mut <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(norm_df, <span class="fu">aes</span>(<span class="at">x =</span> nucleotide, <span class="at">y =</span> DMS_norm, <span class="at">fill =</span> DMS_norm)) <span class="sc">+</span></span>
-<span id="cb53-181"><a href="#cb53-181" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;identity&quot;</span>) <span class="sc">+</span></span>
-<span id="cb53-182"><a href="#cb53-182" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">300</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.06</span>)) <span class="sc">+</span></span>
-<span id="cb53-183"><a href="#cb53-183" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">300</span>, <span class="at">by =</span> <span class="dv">25</span>)) <span class="sc">+</span></span>
-<span id="cb53-184"><a href="#cb53-184" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradientn</span>(<span class="at">colours =</span> <span class="fu">c</span>(<span class="st">&quot;blue&quot;</span>, <span class="st">&quot;yellow&quot;</span>, <span class="st">&quot;red&quot;</span>),</span>
-<span id="cb53-185"><a href="#cb53-185" aria-hidden="true" tabindex="-1"></a>                       <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.06</span>), <span class="at">oob =</span> scales<span class="sc">::</span>squish) <span class="sc">+</span></span>
-<span id="cb53-186"><a href="#cb53-186" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Nucleotide position&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Mutation rate&quot;</span>,</span>
-<span id="cb53-187"><a href="#cb53-187" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">&quot;Normalized Mutation Rates&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;Mutation rate&quot;</span>)</span>
-<span id="cb53-188"><a href="#cb53-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-189"><a href="#cb53-189" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/norm_mut.png&quot;</span>, norm_mut, <span class="at">width =</span> <span class="dv">14</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
-<span id="cb53-190"><a href="#cb53-190" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb53-191"><a href="#cb53-191" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-192"><a href="#cb53-192" aria-hidden="true" tabindex="-1"></a>With this plot, I can see the per nucleotide reactivity of my RNA transcript.</span>
-<span id="cb53-193"><a href="#cb53-193" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-194"><a href="#cb53-194" aria-hidden="true" tabindex="-1"></a><span class="fu">### Compare mutation frequency between replicates</span></span>
-<span id="cb53-195"><a href="#cb53-195" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-198"><a href="#cb53-198" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb53-199"><a href="#cb53-199" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span>
-<span id="cb53-200"><a href="#cb53-200" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span>
-<span id="cb53-201"><a href="#cb53-201" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb53-202"><a href="#cb53-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-203"><a href="#cb53-203" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: hist-raw</span></span>
-<span id="cb53-204"><a href="#cb53-204" aria-hidden="true" tabindex="-1"></a>raw_mut_freq <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> raw_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">120</span>, <span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Raw mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Nucleotide&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw Mutation Frequency per Nucleotide&quot;</span>)</span>
-<span id="cb53-205"><a href="#cb53-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-206"><a href="#cb53-206" aria-hidden="true" tabindex="-1"></a>raw_mut_freq</span>
-<span id="cb53-207"><a href="#cb53-207" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-208"><a href="#cb53-208" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: hist-eff</span></span>
-<span id="cb53-209"><a href="#cb53-209" aria-hidden="true" tabindex="-1"></a>eff_mut_freq <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> effective_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">200</span>, <span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>))<span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Nucleotide&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered Mutation Frequency per Nucleotide&quot;</span>)</span>
-<span id="cb53-210"><a href="#cb53-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-211"><a href="#cb53-211" aria-hidden="true" tabindex="-1"></a>eff_mut_freq</span>
-<span id="cb53-212"><a href="#cb53-212" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb53-213"><a href="#cb53-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-214"><a href="#cb53-214" aria-hidden="true" tabindex="-1"></a>I need to check the reliability of the these results. This plot I used to compare the mutation rate values between my replicates.</span>
-<span id="cb53-215"><a href="#cb53-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-216"><a href="#cb53-216" aria-hidden="true" tabindex="-1"></a>Similarly, I plotted the rates calculated with the effective read depth, which is found by more stringent read filtering to see how this impacted reproducibility of replicate data.</span>
-<span id="cb53-217"><a href="#cb53-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-218"><a href="#cb53-218" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 4: Analysis of data</span></span>
-<span id="cb53-219"><a href="#cb53-219" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-220"><a href="#cb53-220" aria-hidden="true" tabindex="-1"></a><span class="fu">### Linear regression correlations between read processing methods</span></span>
-<span id="cb53-221"><a href="#cb53-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-224"><a href="#cb53-224" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb53-225"><a href="#cb53-225" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span>
-<span id="cb53-226"><a href="#cb53-226" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span>
-<span id="cb53-227"><a href="#cb53-227" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb53-228"><a href="#cb53-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-229"><a href="#cb53-229" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>raw_DMS1_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_1&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
-<span id="cb53-230"><a href="#cb53-230" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>raw_DMS2_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
-<span id="cb53-231"><a href="#cb53-231" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>eff_DMS1_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>effective_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_1&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
-<span id="cb53-232"><a href="#cb53-232" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>eff_DMS2_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>effective_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
-<span id="cb53-233"><a href="#cb53-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-234"><a href="#cb53-234" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: corr-raw</span></span>
-<span id="cb53-235"><a href="#cb53-235" aria-hidden="true" tabindex="-1"></a>raw_corr_plus_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> raw_DMS1_plus, <span class="at">y =</span> raw_DMS2_plus)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Replicate 1 mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Replicate 2 mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw sample correlation&quot;</span>)</span>
-<span id="cb53-236"><a href="#cb53-236" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-237"><a href="#cb53-237" aria-hidden="true" tabindex="-1"></a>raw_corr_plus_plot</span>
-<span id="cb53-238"><a href="#cb53-238" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-239"><a href="#cb53-239" aria-hidden="true" tabindex="-1"></a>raw_plus_corr <span class="ot">&lt;-</span> <span class="fu">lm</span>(raw_DMS1_plus <span class="sc">~</span> raw_DMS2_plus, <span class="at">data =</span> seq_clean)</span>
-<span id="cb53-240"><a href="#cb53-240" aria-hidden="true" tabindex="-1"></a>raw_co <span class="ot">&lt;-</span> <span class="fu">coef</span>(raw_plus_corr)</span>
-<span id="cb53-241"><a href="#cb53-241" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(raw_plus_corr)</span>
-<span id="cb53-242"><a href="#cb53-242" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-243"><a href="#cb53-243" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: corr-eff</span></span>
-<span id="cb53-244"><a href="#cb53-244" aria-hidden="true" tabindex="-1"></a>eff_corr_plus_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> eff_DMS1_plus, <span class="at">y =</span> eff_DMS2_plus)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Replicate 1 mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Replicate 2 mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered replicate correlation&quot;</span>)</span>
-<span id="cb53-245"><a href="#cb53-245" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-246"><a href="#cb53-246" aria-hidden="true" tabindex="-1"></a>eff_corr_plus_plot</span>
-<span id="cb53-247"><a href="#cb53-247" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-248"><a href="#cb53-248" aria-hidden="true" tabindex="-1"></a>eff_plus_corr <span class="ot">&lt;-</span> <span class="fu">lm</span>(eff_DMS1_plus <span class="sc">~</span> eff_DMS2_plus, <span class="at">data =</span> seq_clean)</span>
-<span id="cb53-249"><a href="#cb53-249" aria-hidden="true" tabindex="-1"></a>eff_co <span class="ot">&lt;-</span> <span class="fu">coef</span>(eff_plus_corr)</span>
-<span id="cb53-250"><a href="#cb53-250" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(eff_plus_corr)</span>
-<span id="cb53-251"><a href="#cb53-251" aria-hidden="true" tabindex="-1"></a><span class="fu">nobs</span>(eff_plus_corr)</span>
-<span id="cb53-252"><a href="#cb53-252" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-253"><a href="#cb53-253" aria-hidden="true" tabindex="-1"></a>raw_diag_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">raw_fitted =</span> <span class="fu">fitted</span>(raw_plus_corr), <span class="at">raw_resid  =</span> <span class="fu">residuals</span>(raw_plus_corr))</span>
-<span id="cb53-254"><a href="#cb53-254" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-255"><a href="#cb53-255" aria-hidden="true" tabindex="-1"></a>raw_residual <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(raw_diag_df, <span class="fu">aes</span>(<span class="at">x =</span> raw_fitted, <span class="at">y =</span> raw_resid)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Fitted raw mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Residual&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw read residuals&quot;</span>)</span>
-<span id="cb53-256"><a href="#cb53-256" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-257"><a href="#cb53-257" aria-hidden="true" tabindex="-1"></a>raw_residual</span>
-<span id="cb53-258"><a href="#cb53-258" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-259"><a href="#cb53-259" aria-hidden="true" tabindex="-1"></a>eff_diag_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">eff_fitted =</span> <span class="fu">fitted</span>(eff_plus_corr), <span class="at">eff_resid  =</span> <span class="fu">residuals</span>(eff_plus_corr))</span>
-<span id="cb53-260"><a href="#cb53-260" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-261"><a href="#cb53-261" aria-hidden="true" tabindex="-1"></a>eff_residual <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(eff_diag_df, <span class="fu">aes</span>(<span class="at">x =</span> eff_fitted, <span class="at">y =</span> eff_resid)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Fitted mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Residual&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered read residuals&quot;</span>)</span>
-<span id="cb53-262"><a href="#cb53-262" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-263"><a href="#cb53-263" aria-hidden="true" tabindex="-1"></a>eff_residual</span>
-<span id="cb53-264"><a href="#cb53-264" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb53-265"><a href="#cb53-265" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-266"><a href="#cb53-266" aria-hidden="true" tabindex="-1"></a>The correlation between replicates shown by the coefficient values was low for the raw DMS samples but higher for the effective DMS samples. Meaning the more stringent read filtering helped reduce the noise.</span>
-<span id="cb53-267"><a href="#cb53-267" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-268"><a href="#cb53-268" aria-hidden="true" tabindex="-1"></a>I check this with residual plots which both showed points collecting mostly around zero, but with zooming into the data points, I can see that the data becomes less reliable at higher values. Likely due to the high value outliers in the data that are skewing and limiting the analysis.</span>
-<span id="cb53-269"><a href="#cb53-269" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-270"><a href="#cb53-270" aria-hidden="true" tabindex="-1"></a><span class="fu"># How to render, and how to check it is reproducible</span></span>
-<span id="cb53-271"><a href="#cb53-271" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-272"><a href="#cb53-272" aria-hidden="true" tabindex="-1"></a><span class="in">``` bash</span></span>
-<span id="cb53-273"><a href="#cb53-273" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render run-analysis.qmd</span>
-<span id="cb53-274"><a href="#cb53-274" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb53-275"><a href="#cb53-275" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-276"><a href="#cb53-276" aria-hidden="true" tabindex="-1"></a>Delete <span class="in">`data/processed/`</span> and <span class="in">`output/`</span> contents, restart R, and render again: everything comes back.</span>
-<span id="cb53-277"><a href="#cb53-277" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-278"><a href="#cb53-278" aria-hidden="true" tabindex="-1"></a><span class="fu"># AI use</span></span>
-<span id="cb53-279"><a href="#cb53-279" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-280"><a href="#cb53-280" aria-hidden="true" tabindex="-1"></a>Tools used:</span>
-<span id="cb53-281"><a href="#cb53-281" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-282"><a href="#cb53-282" aria-hidden="true" tabindex="-1"></a>Claude:</span>
-<span id="cb53-283"><a href="#cb53-283" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-284"><a href="#cb53-284" aria-hidden="true" tabindex="-1"></a>-What I used them for: helped to debug my plot code lines.</span>
-<span id="cb53-285"><a href="#cb53-285" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-286"><a href="#cb53-286" aria-hidden="true" tabindex="-1"></a>-Help with formatting of readme files.</span>
-<span id="cb53-287"><a href="#cb53-287" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-288"><a href="#cb53-288" aria-hidden="true" tabindex="-1"></a>What I changed or rejected, and how I checked it:</span>
-<span id="cb53-289"><a href="#cb53-289" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-290"><a href="#cb53-290" aria-hidden="true" tabindex="-1"></a>It helped me identify that the NA values in my cleaned data set caused rows to be dropped. It also was used to help with adjusting the axis of my plots. I confirmed with nrow and fixed the issue. I also used it to help with a template for writing the readme files for the project. I reviewed the output and made adjustments as I saw fit. Overall, I used AI sparingly to troubleshoot. Ultimately, it did save me time because I generated the code based on what we learned in class, and because I understood the code it was easy to quickly troubleshoot issues with the use of the AI. I learned that it is very important to understand the logic of your code when working with AI because it over manipulate the code and change the outputs.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Copy this file to the top folder of YOUR project as run-analysis.qmd,</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="co"># then replace everything in &lt;angle brackets&gt;. Delete these comment lines.</span></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> &quot;266A Final Project&quot;</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> &quot;Big question: Can we use dimethyl sulfate (DMS) structure probing techniques to accurately determine pair bases in *in vitro* transcribed human telomerasa RNA (hTR)?&quot;</span></span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> &quot;Kimmy Ferry&quot;</span></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> today</span></span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a><span class="co">    toc: true</span></span>
+<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a><span class="co">    number-sections: true</span></span>
+<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a><span class="co">    embed-resources: true</span></span>
+<span id="cb56-13"><a href="#cb56-13" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
+<span id="cb56-14"><a href="#cb56-14" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb56-15"><a href="#cb56-15" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: true</span></span>
+<span id="cb56-16"><a href="#cb56-16" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
+<span id="cb56-17"><a href="#cb56-17" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb56-18"><a href="#cb56-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-19"><a href="#cb56-19" aria-hidden="true" tabindex="-1"></a><span class="fu"># The project at a glance</span></span>
+<span id="cb56-20"><a href="#cb56-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-21"><a href="#cb56-21" aria-hidden="true" tabindex="-1"></a>**Question**</span>
+<span id="cb56-22"><a href="#cb56-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-23"><a href="#cb56-23" aria-hidden="true" tabindex="-1"></a>Overall question: What is the significance of secondary structure in the assembly of functional human telomerase RNA (hTR)?</span>
+<span id="cb56-24"><a href="#cb56-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-25"><a href="#cb56-25" aria-hidden="true" tabindex="-1"></a>Big question: Can we use dimethyl sulfate (DMS) structure probing techniques to reliably determine pair bases in *in vitro* transcribed hTR?</span>
+<span id="cb56-26"><a href="#cb56-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-27"><a href="#cb56-27" aria-hidden="true" tabindex="-1"></a>The aim of this project is to determine if hTR is compatible with the DMS structural RNA probing method. I will produce reactivity plots for hTR, and determine the reliability of the experimental and data analysis methods.</span>
+<span id="cb56-28"><a href="#cb56-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-29"><a href="#cb56-29" aria-hidden="true" tabindex="-1"></a>**Data**</span>
+<span id="cb56-30"><a href="#cb56-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-31"><a href="#cb56-31" aria-hidden="true" tabindex="-1"></a>Collected from hTR modified through dimethyl sulfate induced modifications. DMS modification induces base mismatch modification during reverse-transcription which is mapped by Illumina short read sequencing.</span>
+<span id="cb56-32"><a href="#cb56-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-33"><a href="#cb56-33" aria-hidden="true" tabindex="-1"></a>The mutational mapping includes the processing of reads and counting of mutations per nucleotide. This produces the raw mutation and effective mutation counts. Effective mutation counts are produced by applying a filter to reduce background mutational noise.</span>
+<span id="cb56-34"><a href="#cb56-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-35"><a href="#cb56-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> File in <span class="in">`data/raw/`</span>         <span class="pp">|</span> Source (link)     <span class="pp">|</span> Format <span class="pp">|</span> License / terms <span class="pp">|</span></span>
+<span id="cb56-36"><a href="#cb56-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|-----------------------------|-------------------|--------|-----------------|</span></span>
+<span id="cb56-37"><a href="#cb56-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`data/raw/266_seq_data.csv`</span> <span class="pp">|</span> Experimental data <span class="pp">|</span> CSV    <span class="pp">|</span> <span class="dt">&lt;</span><span class="kw">license</span><span class="dt">&gt;</span>       <span class="pp">|</span></span>
+<span id="cb56-38"><a href="#cb56-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-39"><a href="#cb56-39" aria-hidden="true" tabindex="-1"></a>**Folders**</span>
+<span id="cb56-40"><a href="#cb56-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-41"><a href="#cb56-41" aria-hidden="true" tabindex="-1"></a><span class="in">```         </span></span>
+<span id="cb56-42"><a href="#cb56-42" aria-hidden="true" tabindex="-1"></a><span class="in">266A_FINAL</span></span>
+<span id="cb56-43"><a href="#cb56-43" aria-hidden="true" tabindex="-1"></a><span class="in">├── run-analysis.qmd   &lt;- render this to run everything</span></span>
+<span id="cb56-44"><a href="#cb56-44" aria-hidden="true" tabindex="-1"></a><span class="in">├── README.md          &lt;- points here</span></span>
+<span id="cb56-45"><a href="#cb56-45" aria-hidden="true" tabindex="-1"></a><span class="in">├── data/raw          &lt;- never edited</span></span>
+<span id="cb56-46"><a href="#cb56-46" aria-hidden="true" tabindex="-1"></a><span class="in">├── data/processed   &lt;- written by the pipeline</span></span>
+<span id="cb56-47"><a href="#cb56-47" aria-hidden="true" tabindex="-1"></a><span class="in">├── scripts/               &lt;- one script per step</span></span>
+<span id="cb56-48"><a href="#cb56-48" aria-hidden="true" tabindex="-1"></a><span class="in">└── output/            &lt;- figures and tables</span></span>
+<span id="cb56-49"><a href="#cb56-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb56-50"><a href="#cb56-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-51"><a href="#cb56-51" aria-hidden="true" tabindex="-1"></a><span class="fu"># Before you render (one time only)</span></span>
+<span id="cb56-52"><a href="#cb56-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-53"><a href="#cb56-53" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>Open this folder in Positron (*File → Open Folder*).</span>
+<span id="cb56-54"><a href="#cb56-54" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>Install the exact package versions:</span>
+<span id="cb56-55"><a href="#cb56-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-58"><a href="#cb56-58" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb56-59"><a href="#cb56-59" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: restore</span></span>
+<span id="cb56-60"><a href="#cb56-60" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb56-61"><a href="#cb56-61" aria-hidden="true" tabindex="-1"></a>renv<span class="sc">::</span><span class="fu">restore</span>()</span>
+<span id="cb56-62"><a href="#cb56-62" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb56-63"><a href="#cb56-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-64"><a href="#cb56-64" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 1: Import and clean</span></span>
+<span id="cb56-65"><a href="#cb56-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-66"><a href="#cb56-66" aria-hidden="true" tabindex="-1"></a><span class="fu">### Data cleaning steps</span></span>
+<span id="cb56-67"><a href="#cb56-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-68"><a href="#cb56-68" aria-hidden="true" tabindex="-1"></a>This step checks and removes any zeros values for downstream data processing.</span>
+<span id="cb56-69"><a href="#cb56-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-72"><a href="#cb56-72" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb56-73"><a href="#cb56-73" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;tidyverse&quot;</span>)</span>
+<span id="cb56-74"><a href="#cb56-74" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;readr&quot;</span>)</span>
+<span id="cb56-75"><a href="#cb56-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-76"><a href="#cb56-76" aria-hidden="true" tabindex="-1"></a>seq_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/raw/266_seq_data.csv&quot;</span>)</span>
+<span id="cb56-77"><a href="#cb56-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-78"><a href="#cb56-78" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(seq_data)</span>
+<span id="cb56-79"><a href="#cb56-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-80"><a href="#cb56-80" aria-hidden="true" tabindex="-1"></a>data_summary <span class="ot">&lt;-</span> <span class="cf">function</span>(sample1, sample2) {</span>
+<span id="cb56-81"><a href="#cb56-81" aria-hidden="true" tabindex="-1"></a>   <span class="fu">summary</span>(seq_data<span class="sc">$</span>mutation[seq_data<span class="sc">$</span>sample <span class="sc">%in%</span> sample1 <span class="sc">&amp;</span> seq_data<span class="sc">$</span>probe <span class="sc">%in%</span> sample2]) </span>
+<span id="cb56-82"><a href="#cb56-82" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb56-83"><a href="#cb56-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-84"><a href="#cb56-84" aria-hidden="true" tabindex="-1"></a><span class="fu">data_summary</span>(<span class="st">&quot;hTR_DMS_1&quot;</span>, <span class="st">&quot;DMS_plus&quot;</span>)</span>
+<span id="cb56-85"><a href="#cb56-85" aria-hidden="true" tabindex="-1"></a><span class="fu">data_summary</span>(<span class="st">&quot;hTR_DMS_2&quot;</span>, <span class="st">&quot;DMS_plus&quot;</span>)</span>
+<span id="cb56-86"><a href="#cb56-86" aria-hidden="true" tabindex="-1"></a><span class="fu">data_summary</span>(<span class="st">&quot;hTR_DMS_1&quot;</span>, <span class="st">&quot;DMS_minus&quot;</span>)</span>
+<span id="cb56-87"><a href="#cb56-87" aria-hidden="true" tabindex="-1"></a><span class="fu">data_summary</span>(<span class="st">&quot;hTR_DMS_2&quot;</span>, <span class="st">&quot;DMS_minus&quot;</span>)</span>
+<span id="cb56-88"><a href="#cb56-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-89"><a href="#cb56-89" aria-hidden="true" tabindex="-1"></a>zeros_vals <span class="ot">&lt;-</span> seq_data[<span class="fu">which</span>(seq_data<span class="sc">$</span>raw_read_depth <span class="sc">&lt;=</span> <span class="dv">0</span> <span class="sc">|</span> seq_data<span class="sc">$</span>effective_depth <span class="sc">&lt;=</span> <span class="dv">0</span>), ]   <span class="co">#mutation rate is mutations/read depth so read depths cannot be zero</span></span>
+<span id="cb56-90"><a href="#cb56-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-91"><a href="#cb56-91" aria-hidden="true" tabindex="-1"></a>seq_data<span class="sc">$</span>raw_read_depth[seq_data<span class="sc">$</span>raw_read_depth <span class="sc">&lt;=</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span>    <span class="co">#remove zero values</span></span>
+<span id="cb56-92"><a href="#cb56-92" aria-hidden="true" tabindex="-1"></a>seq_data<span class="sc">$</span>effective_depth[seq_data<span class="sc">$</span>effective_depth <span class="sc">&lt;=</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span>   <span class="co">#remove zero values</span></span>
+<span id="cb56-93"><a href="#cb56-93" aria-hidden="true" tabindex="-1"></a>seq_data<span class="sc">$</span>raw_read_depth <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(seq_data<span class="sc">$</span>raw_read_depth)</span>
+<span id="cb56-94"><a href="#cb56-94" aria-hidden="true" tabindex="-1"></a>NA_val <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(seq_data<span class="sc">$</span>raw_read_depth), <span class="fu">is.na</span>(seq_data<span class="sc">$</span>effective_depth))  <span class="co">#check how many NAs are found</span></span>
+<span id="cb56-95"><a href="#cb56-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-96"><a href="#cb56-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-97"><a href="#cb56-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-98"><a href="#cb56-98" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">any</span>(seq_data<span class="sc">$</span>raw_read_depth <span class="sc">&lt;=</span> <span class="dv">0</span> <span class="sc">|</span> seq_data<span class="sc">$</span>effective_depth <span class="sc">&lt;=</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="fu">stop</span>(<span class="st">&quot;zero values must be removed&quot;</span>)</span>
+<span id="cb56-99"><a href="#cb56-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-100"><a href="#cb56-100" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(seq_data)</span>
+<span id="cb56-101"><a href="#cb56-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-102"><a href="#cb56-102" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">&quot;seq_data is cleaned&quot;</span>)</span>
+<span id="cb56-103"><a href="#cb56-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-104"><a href="#cb56-104" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(seq_data, <span class="st">&quot;data/processed/seq_clean.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb56-105"><a href="#cb56-105" aria-hidden="true" tabindex="-1"></a>seq_clean <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/processed/seq_clean.csv&quot;</span>)</span>
+<span id="cb56-106"><a href="#cb56-106" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(seq_clean)</span>
+<span id="cb56-107"><a href="#cb56-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-108"><a href="#cb56-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb56-109"><a href="#cb56-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-110"><a href="#cb56-110" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 2: Process data</span></span>
+<span id="cb56-111"><a href="#cb56-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-112"><a href="#cb56-112" aria-hidden="true" tabindex="-1"></a><span class="fu">### Calculate mutation frequency per base</span></span>
+<span id="cb56-113"><a href="#cb56-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-116"><a href="#cb56-116" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb56-117"><a href="#cb56-117" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span>
+<span id="cb56-118"><a href="#cb56-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-119"><a href="#cb56-119" aria-hidden="true" tabindex="-1"></a><span class="co">#create two new columns with mutation rates</span></span>
+<span id="cb56-120"><a href="#cb56-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-121"><a href="#cb56-121" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>raw_mut_rate <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>mutations <span class="sc">/</span> seq_clean<span class="sc">$</span>raw_read_depth</span>
+<span id="cb56-122"><a href="#cb56-122" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>effective_mut_rate <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>mutations <span class="sc">/</span> seq_clean<span class="sc">$</span>effective_depth</span>
+<span id="cb56-123"><a href="#cb56-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-124"><a href="#cb56-124" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(seq_data, <span class="st">&quot;data/processed/seq_clean.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb56-125"><a href="#cb56-125" aria-hidden="true" tabindex="-1"></a>seq_clean <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/processed/seq_clean.csv&quot;</span>)</span>
+<span id="cb56-126"><a href="#cb56-126" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(seq_clean)</span>
+<span id="cb56-127"><a href="#cb56-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-128"><a href="#cb56-128" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb56-129"><a href="#cb56-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-130"><a href="#cb56-130" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 3: Visualize data</span></span>
+<span id="cb56-131"><a href="#cb56-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-132"><a href="#cb56-132" aria-hidden="true" tabindex="-1"></a><span class="fu">### Per base reactivity bar plots</span></span>
+<span id="cb56-133"><a href="#cb56-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-136"><a href="#cb56-136" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb56-137"><a href="#cb56-137" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span>
+<span id="cb56-138"><a href="#cb56-138" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span>
+<span id="cb56-139"><a href="#cb56-139" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb56-140"><a href="#cb56-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-141"><a href="#cb56-141" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-react-raw</span></span>
+<span id="cb56-142"><a href="#cb56-142" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 30</span></span>
+<span id="cb56-143"><a href="#cb56-143" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb56-144"><a href="#cb56-144" aria-hidden="true" tabindex="-1"></a>raw_mut <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> nucleotide, <span class="at">y =</span> raw_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span></span>
+<span id="cb56-145"><a href="#cb56-145" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">300</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">300</span>, <span class="at">by =</span> <span class="dv">25</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Nucleotide position&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Raw mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw Mutation Rates&quot;</span>)</span>
+<span id="cb56-146"><a href="#cb56-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-147"><a href="#cb56-147" aria-hidden="true" tabindex="-1"></a>raw_mut</span>
+<span id="cb56-148"><a href="#cb56-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-149"><a href="#cb56-149" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/react-raw.png&quot;</span>, raw_mut, <span class="at">width =</span> <span class="dv">14</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb56-150"><a href="#cb56-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-151"><a href="#cb56-151" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-react-eff</span></span>
+<span id="cb56-152"><a href="#cb56-152" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 30</span></span>
+<span id="cb56-153"><a href="#cb56-153" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb56-154"><a href="#cb56-154" aria-hidden="true" tabindex="-1"></a>eff_mut <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> nucleotide, <span class="at">y =</span> effective_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span> <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">300</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">300</span>, <span class="at">by =</span> <span class="dv">25</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Nucleotide position&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered Mutation Rates&quot;</span>)</span>
+<span id="cb56-155"><a href="#cb56-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-156"><a href="#cb56-156" aria-hidden="true" tabindex="-1"></a>eff_mut</span>
+<span id="cb56-157"><a href="#cb56-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-158"><a href="#cb56-158" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/react_eff.png&quot;</span>, eff_mut, <span class="at">width =</span> <span class="dv">14</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb56-159"><a href="#cb56-159" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb56-160"><a href="#cb56-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-161"><a href="#cb56-161" aria-hidden="true" tabindex="-1"></a><span class="fu">### Per base reactivity bar normalized</span></span>
+<span id="cb56-162"><a href="#cb56-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-165"><a href="#cb56-165" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb56-166"><a href="#cb56-166" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span>
+<span id="cb56-167"><a href="#cb56-167" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span>
+<span id="cb56-168"><a href="#cb56-168" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb56-169"><a href="#cb56-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-170"><a href="#cb56-170" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>DMS_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
+<span id="cb56-171"><a href="#cb56-171" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>DMS_minus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_minus&quot;</span>]</span>
+<span id="cb56-172"><a href="#cb56-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-173"><a href="#cb56-173" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>DMS_norm <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>DMS_plus <span class="sc">-</span> seq_clean<span class="sc">$</span>DMS_minus</span>
+<span id="cb56-174"><a href="#cb56-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-175"><a href="#cb56-175" aria-hidden="true" tabindex="-1"></a>norm_df <span class="ot">&lt;-</span> seq_clean <span class="sc">|&gt;</span></span>
+<span id="cb56-176"><a href="#cb56-176" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sample, nucleotide, probe, raw_mut_rate) <span class="sc">|&gt;</span></span>
+<span id="cb56-177"><a href="#cb56-177" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> probe, <span class="at">values_from =</span> raw_mut_rate) <span class="sc">|&gt;</span></span>
+<span id="cb56-178"><a href="#cb56-178" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">DMS_norm =</span> <span class="fu">pmax</span>(DMS_plus <span class="sc">-</span> DMS_minus, <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb56-179"><a href="#cb56-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-180"><a href="#cb56-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-181"><a href="#cb56-181" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: react_norm</span></span>
+<span id="cb56-182"><a href="#cb56-182" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 14</span></span>
+<span id="cb56-183"><a href="#cb56-183" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb56-184"><a href="#cb56-184" aria-hidden="true" tabindex="-1"></a>norm_mut <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(norm_df, <span class="fu">aes</span>(<span class="at">x =</span> nucleotide, <span class="at">y =</span> DMS_norm, <span class="at">fill =</span> DMS_norm)) <span class="sc">+</span></span>
+<span id="cb56-185"><a href="#cb56-185" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;identity&quot;</span>) <span class="sc">+</span></span>
+<span id="cb56-186"><a href="#cb56-186" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">300</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.06</span>)) <span class="sc">+</span></span>
+<span id="cb56-187"><a href="#cb56-187" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">300</span>, <span class="at">by =</span> <span class="dv">25</span>)) <span class="sc">+</span></span>
+<span id="cb56-188"><a href="#cb56-188" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradientn</span>(<span class="at">colours =</span> <span class="fu">c</span>(<span class="st">&quot;blue&quot;</span>, <span class="st">&quot;yellow&quot;</span>, <span class="st">&quot;red&quot;</span>),</span>
+<span id="cb56-189"><a href="#cb56-189" aria-hidden="true" tabindex="-1"></a>                       <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.06</span>), <span class="at">oob =</span> scales<span class="sc">::</span>squish) <span class="sc">+</span></span>
+<span id="cb56-190"><a href="#cb56-190" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Nucleotide position&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Mutation rate&quot;</span>,</span>
+<span id="cb56-191"><a href="#cb56-191" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">&quot;Normalized Mutation Rates&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;Mutation rate&quot;</span>)</span>
+<span id="cb56-192"><a href="#cb56-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-193"><a href="#cb56-193" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/norm_mut.png&quot;</span>, norm_mut, <span class="at">width =</span> <span class="dv">14</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb56-194"><a href="#cb56-194" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb56-195"><a href="#cb56-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-196"><a href="#cb56-196" aria-hidden="true" tabindex="-1"></a>With this plot, I can see the per nucleotide reactivity of my RNA transcript.</span>
+<span id="cb56-197"><a href="#cb56-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-198"><a href="#cb56-198" aria-hidden="true" tabindex="-1"></a><span class="fu">### Compare mutation frequency between replicates</span></span>
+<span id="cb56-199"><a href="#cb56-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-202"><a href="#cb56-202" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb56-203"><a href="#cb56-203" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span>
+<span id="cb56-204"><a href="#cb56-204" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span>
+<span id="cb56-205"><a href="#cb56-205" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb56-206"><a href="#cb56-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-207"><a href="#cb56-207" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: hist-raw</span></span>
+<span id="cb56-208"><a href="#cb56-208" aria-hidden="true" tabindex="-1"></a>raw_mut_freq <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> raw_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">120</span>, <span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Raw mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Nucleotide&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw Mutation Frequency per Nucleotide&quot;</span>)</span>
+<span id="cb56-209"><a href="#cb56-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-210"><a href="#cb56-210" aria-hidden="true" tabindex="-1"></a>raw_mut_freq</span>
+<span id="cb56-211"><a href="#cb56-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-212"><a href="#cb56-212" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/hist-raw.png&quot;</span>, raw_mut_freq, <span class="at">width =</span> <span class="dv">14</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb56-213"><a href="#cb56-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-214"><a href="#cb56-214" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: hist-eff</span></span>
+<span id="cb56-215"><a href="#cb56-215" aria-hidden="true" tabindex="-1"></a>eff_mut_freq <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> effective_mut_rate, <span class="at">fill =</span> sample)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">200</span>, <span class="at">position =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;hTR_DMS_1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 1&quot;</span>, <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="ot">=</span> <span class="st">&quot;Replicate 2&quot;</span>))<span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Nucleotide&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered Mutation Frequency per Nucleotide&quot;</span>)</span>
+<span id="cb56-216"><a href="#cb56-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-217"><a href="#cb56-217" aria-hidden="true" tabindex="-1"></a>eff_mut_freq</span>
+<span id="cb56-218"><a href="#cb56-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-219"><a href="#cb56-219" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/hist-eff.png&quot;</span>, eff_mut_freq, <span class="at">width =</span> <span class="dv">14</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb56-220"><a href="#cb56-220" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb56-221"><a href="#cb56-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-222"><a href="#cb56-222" aria-hidden="true" tabindex="-1"></a>I need to check the reliability of the these results. This plot I used to compare the mutation rate values between my replicates.</span>
+<span id="cb56-223"><a href="#cb56-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-224"><a href="#cb56-224" aria-hidden="true" tabindex="-1"></a>Similarly, I plotted the rates calculated with the effective read depth, which is found by more stringent read filtering to see how this impacted reproducibility of replicate data.</span>
+<span id="cb56-225"><a href="#cb56-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-226"><a href="#cb56-226" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 4: Analysis of data</span></span>
+<span id="cb56-227"><a href="#cb56-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-228"><a href="#cb56-228" aria-hidden="true" tabindex="-1"></a><span class="fu">### Linear regression correlations between read processing methods</span></span>
+<span id="cb56-229"><a href="#cb56-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-232"><a href="#cb56-232" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb56-233"><a href="#cb56-233" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/clean_seq_data.R&quot;</span>)</span>
+<span id="cb56-234"><a href="#cb56-234" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/mut_rate.R&quot;</span>)</span>
+<span id="cb56-235"><a href="#cb56-235" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb56-236"><a href="#cb56-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-237"><a href="#cb56-237" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>raw_DMS1_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_1&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
+<span id="cb56-238"><a href="#cb56-238" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>raw_DMS2_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>raw_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
+<span id="cb56-239"><a href="#cb56-239" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>eff_DMS1_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>effective_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_1&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
+<span id="cb56-240"><a href="#cb56-240" aria-hidden="true" tabindex="-1"></a>seq_clean<span class="sc">$</span>eff_DMS2_plus <span class="ot">&lt;-</span> seq_clean<span class="sc">$</span>effective_mut_rate[seq_clean<span class="sc">$</span>sample <span class="sc">%in%</span> <span class="st">&quot;hTR_DMS_2&quot;</span> <span class="sc">&amp;</span> seq_clean<span class="sc">$</span>probe <span class="sc">%in%</span> <span class="st">&quot;DMS_plus&quot;</span>]</span>
+<span id="cb56-241"><a href="#cb56-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-242"><a href="#cb56-242" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: corr-raw</span></span>
+<span id="cb56-243"><a href="#cb56-243" aria-hidden="true" tabindex="-1"></a>raw_corr_plus_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> raw_DMS1_plus, <span class="at">y =</span> raw_DMS2_plus)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Replicate 1 mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Replicate 2 mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw sample correlation&quot;</span>)</span>
+<span id="cb56-244"><a href="#cb56-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-245"><a href="#cb56-245" aria-hidden="true" tabindex="-1"></a>raw_corr_plus_plot</span>
+<span id="cb56-246"><a href="#cb56-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-247"><a href="#cb56-247" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/corr-raw.png&quot;</span>, raw_corr_plus_plot, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb56-248"><a href="#cb56-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-249"><a href="#cb56-249" aria-hidden="true" tabindex="-1"></a>raw_plus_corr <span class="ot">&lt;-</span> <span class="fu">lm</span>(raw_DMS1_plus <span class="sc">~</span> raw_DMS2_plus, <span class="at">data =</span> seq_clean)</span>
+<span id="cb56-250"><a href="#cb56-250" aria-hidden="true" tabindex="-1"></a>raw_co <span class="ot">&lt;-</span> <span class="fu">coef</span>(raw_plus_corr)</span>
+<span id="cb56-251"><a href="#cb56-251" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(raw_plus_corr)</span>
+<span id="cb56-252"><a href="#cb56-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-253"><a href="#cb56-253" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: corr-eff</span></span>
+<span id="cb56-254"><a href="#cb56-254" aria-hidden="true" tabindex="-1"></a>eff_corr_plus_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(seq_clean, <span class="fu">aes</span>(<span class="at">x =</span> eff_DMS1_plus, <span class="at">y =</span> eff_DMS2_plus)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Replicate 1 mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Replicate 2 mutation rate&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered replicate correlation&quot;</span>)</span>
+<span id="cb56-255"><a href="#cb56-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-256"><a href="#cb56-256" aria-hidden="true" tabindex="-1"></a>eff_corr_plus_plot</span>
+<span id="cb56-257"><a href="#cb56-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-258"><a href="#cb56-258" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/corr-eff.png&quot;</span>, eff_corr_plus_plot, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb56-259"><a href="#cb56-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-260"><a href="#cb56-260" aria-hidden="true" tabindex="-1"></a>eff_plus_corr <span class="ot">&lt;-</span> <span class="fu">lm</span>(eff_DMS1_plus <span class="sc">~</span> eff_DMS2_plus, <span class="at">data =</span> seq_clean)</span>
+<span id="cb56-261"><a href="#cb56-261" aria-hidden="true" tabindex="-1"></a>eff_co <span class="ot">&lt;-</span> <span class="fu">coef</span>(eff_plus_corr)</span>
+<span id="cb56-262"><a href="#cb56-262" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(eff_plus_corr)</span>
+<span id="cb56-263"><a href="#cb56-263" aria-hidden="true" tabindex="-1"></a><span class="fu">nobs</span>(eff_plus_corr)</span>
+<span id="cb56-264"><a href="#cb56-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-265"><a href="#cb56-265" aria-hidden="true" tabindex="-1"></a>raw_diag_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">raw_fitted =</span> <span class="fu">fitted</span>(raw_plus_corr), <span class="at">raw_resid  =</span> <span class="fu">residuals</span>(raw_plus_corr))</span>
+<span id="cb56-266"><a href="#cb56-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-267"><a href="#cb56-267" aria-hidden="true" tabindex="-1"></a>raw_residual <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(raw_diag_df, <span class="fu">aes</span>(<span class="at">x =</span> raw_fitted, <span class="at">y =</span> raw_resid)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Fitted raw mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Residual&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Raw read residuals&quot;</span>)</span>
+<span id="cb56-268"><a href="#cb56-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-269"><a href="#cb56-269" aria-hidden="true" tabindex="-1"></a>raw_residual</span>
+<span id="cb56-270"><a href="#cb56-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-271"><a href="#cb56-271" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/resid-raw.png&quot;</span>, raw_residual, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb56-272"><a href="#cb56-272" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-273"><a href="#cb56-273" aria-hidden="true" tabindex="-1"></a>eff_diag_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">eff_fitted =</span> <span class="fu">fitted</span>(eff_plus_corr), <span class="at">eff_resid  =</span> <span class="fu">residuals</span>(eff_plus_corr))</span>
+<span id="cb56-274"><a href="#cb56-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-275"><a href="#cb56-275" aria-hidden="true" tabindex="-1"></a>eff_residual <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(eff_diag_df, <span class="fu">aes</span>(<span class="at">x =</span> eff_fitted, <span class="at">y =</span> eff_resid)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Fitted mutation rate&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Residual&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Filtered read residuals&quot;</span>)</span>
+<span id="cb56-276"><a href="#cb56-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-277"><a href="#cb56-277" aria-hidden="true" tabindex="-1"></a>eff_residual</span>
+<span id="cb56-278"><a href="#cb56-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-279"><a href="#cb56-279" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;output/resid-eff.png&quot;</span>, eff_residual, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb56-280"><a href="#cb56-280" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb56-281"><a href="#cb56-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-282"><a href="#cb56-282" aria-hidden="true" tabindex="-1"></a>The correlation between replicates shown by the coefficient values was low for the raw DMS samples but higher for the effective DMS samples. Meaning the more stringent read filtering helped reduce the noise.</span>
+<span id="cb56-283"><a href="#cb56-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-284"><a href="#cb56-284" aria-hidden="true" tabindex="-1"></a>I check this with residual plots which both showed points collecting mostly around zero, but with zooming into the data points, I can see that the data becomes less reliable at higher values. Likely due to the high value outliers in the data that are skewing and limiting the analysis.</span>
+<span id="cb56-285"><a href="#cb56-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-286"><a href="#cb56-286" aria-hidden="true" tabindex="-1"></a><span class="fu"># How to render, and how to check it is reproducible</span></span>
+<span id="cb56-287"><a href="#cb56-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-288"><a href="#cb56-288" aria-hidden="true" tabindex="-1"></a><span class="in">``` bash</span></span>
+<span id="cb56-289"><a href="#cb56-289" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render run-analysis.qmd</span>
+<span id="cb56-290"><a href="#cb56-290" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb56-291"><a href="#cb56-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-292"><a href="#cb56-292" aria-hidden="true" tabindex="-1"></a>Delete <span class="in">`data/processed/`</span> and <span class="in">`output/`</span> contents, restart R, and render again: everything comes back.</span>
+<span id="cb56-293"><a href="#cb56-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-294"><a href="#cb56-294" aria-hidden="true" tabindex="-1"></a><span class="fu"># AI use</span></span>
+<span id="cb56-295"><a href="#cb56-295" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-296"><a href="#cb56-296" aria-hidden="true" tabindex="-1"></a>Tools used:</span>
+<span id="cb56-297"><a href="#cb56-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-298"><a href="#cb56-298" aria-hidden="true" tabindex="-1"></a>Claude:</span>
+<span id="cb56-299"><a href="#cb56-299" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-300"><a href="#cb56-300" aria-hidden="true" tabindex="-1"></a>-What I used them for: helped to debug my plot code lines.</span>
+<span id="cb56-301"><a href="#cb56-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-302"><a href="#cb56-302" aria-hidden="true" tabindex="-1"></a>-Help with formatting of readme files.</span>
+<span id="cb56-303"><a href="#cb56-303" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-304"><a href="#cb56-304" aria-hidden="true" tabindex="-1"></a>What I changed or rejected, and how I checked it:</span>
+<span id="cb56-305"><a href="#cb56-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-306"><a href="#cb56-306" aria-hidden="true" tabindex="-1"></a>It helped me identify that the NA values in my cleaned data set caused rows to be dropped. It also was used to help with adjusting the axis of my plots. I confirmed with nrow and fixed the issue. I also used it to help with a template for writing the readme files for the project. I reviewed the output and made adjustments as I saw fit. Overall, I used AI sparingly to troubleshoot. Ultimately, it did save me time because I generated the code based on what we learned in class, and because I understood the code it was easy to quickly troubleshoot issues with the use of the AI. I learned that it is very important to understand the logic of your code when working with AI because it over manipulate the code and change he</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
